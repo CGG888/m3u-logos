@@ -36,13 +36,32 @@
     <section class="cdn-panel" aria-labelledby="cdn-title">
       <div class="cdn-heading">
         <h2 id="cdn-title">CDN 直链调取</h2>
-        <p>路径规则：<code>/tv/文件名.png</code>、<code>/radio/文件名.png</code>；中文与空格需 URL 编码。</p>
+        <p>路径规则：<code>/tv/文件名.png</code>、<code>/radio/文件名.png</code>；文件名区分大小写，中文与空格需 URL 编码。</p>
       </div>
       <ul class="cdn-list">
-        <li><span class="cdn-tag">GitHub Raw</span><code>https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png</code></li>
-        <li><span class="cdn-tag">gcore.jsdelivr.net</span><code>https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png</code></li>
-        <li><span class="cdn-tag">gh-proxy.com</span><code>https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png</code></li>
+        <li>
+          <span class="cdn-tag">GitHub Raw</span>
+          <div class="cdn-entry">
+            <code>https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png</code>
+            <span class="cdn-desc">源站直链，内容实时，适合校验或直接取最新版本。</span>
+          </div>
+        </li>
+        <li>
+          <span class="cdn-tag">gcore.jsdelivr.net</span>
+          <div class="cdn-entry">
+            <code>https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png</code>
+            <span class="cdn-desc">jsDelivr Gcore CDN 加速，适合播放器与批量加载；<code>@main</code> 可换成固定 commit/tag 锁定版本。</span>
+          </div>
+        </li>
+        <li>
+          <span class="cdn-tag">gh-proxy.com</span>
+          <div class="cdn-entry">
+            <code>https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png</code>
+            <span class="cdn-desc">GitHub 加速代理，适合直连源站受限的网络环境。</span>
+          </div>
+        </li>
       </ul>
+      <p class="cdn-note">拼接公式：<code>&lt;URL 前缀&gt; + logos.json 的 path</code>；JSON 索引同样支持三条线路（如 <code>https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/data/logos.json</code>）。中文文件名示例：<code>/radio/文艺之声.png</code> → <code>/radio/%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png</code>。CDN 缓存可能有同步延迟，第三方代理可用性以实际访问为准。</p>
     </section>
 
     <section class="gallery" aria-labelledby="gallery-title">
@@ -75,7 +94,8 @@
     </section>
   </main>
   <footer class="shell footer">
-    <span>M3U Logos · 版权署名 cachemiao · GPL-2.0-only</span>
+    <span>M3U Logos · 版权署名 cachemiao · GPL-2.0-only · 致谢 cachemiao（原项目 cachemiao/m3u-logos）</span>
+    <span>台标图片版权归各权利人所有，不自动适用 GPL</span>
     <a href="https://github.com/CGG888/m3u-logos/blob/main/RESOURCE_POLICY.md">资源使用说明</a>
     <a href="https://github.com/CGG888/m3u-logos/issues">问题反馈</a>
     <a href="https://github.com/CGG888/OmniIPTV_Engine">OmniIPTV_Engine</a>
