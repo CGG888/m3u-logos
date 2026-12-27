@@ -271,6 +271,16 @@ function selectSource(value) {
   if (loaded) filter();
 }
 
+function updateCounts() {
+  const total = entries.length;
+  const tv = entries.filter(entry => entry.logo.category === "tv").length;
+  const radio = total - tv;
+  document.querySelector("#total-total").textContent = number.format(total);
+  document.querySelector("#tv-total").textContent = number.format(tv);
+  document.querySelector("#radio-total").textContent = number.format(radio);
+  tabIconsCount.textContent = number.format(total);
+}
+
 function selectTab(name, updateHash = true) {
   const target = name === "icons" ? "icons" : "guide";
   for (const button of tabs.querySelectorAll('button[role="tab"]')) {
@@ -366,9 +376,7 @@ async function loadCatalog() {
     entries = data.logos.map(prepare);
     allByFilename = [...entries].sort(compareFilenames);
     const tv = entries.filter(entry => entry.logo.category === "tv").length;
-    document.querySelector("#tv-total").textContent = number.format(tv);
-    document.querySelector("#radio-total").textContent = number.format(entries.length - tv);
-    tabIconsCount.textContent = number.format(entries.length);
+    updateCounts();
     loaded = true;
     filter();
   } catch (error) {
