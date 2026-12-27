@@ -108,10 +108,11 @@ def collect(root=ROOT):
         for path in folder.rglob("*"):
             if path.name == ".gitkeep" and path.is_file():
                 continue
+            relative = path.relative_to(root).as_posix()
             if path.is_dir():
-                errors.append(f"{path.relative_to(root)}: 不使用子目录")
-            elif key(str(path.relative_to(root))) not in paths:
-                errors.append(f"{path.relative_to(root)}: 未登记在 channels.json")
+                errors.append(f"{relative}: 不使用子目录")
+            elif key(relative) not in paths:
+                errors.append(f"{relative}: 未登记在 channels.json")
     return sorted(results, key=lambda x: x["id"]), errors, notices
 
 

@@ -1,4 +1,10 @@
-const RAW_BASE = "https://raw.githubusercontent.com/cachemiao/m3u-logos/main/";
+const REPO = "CGG888/m3u-logos";
+const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main/`;
+const SOURCES = {
+  raw: { label: "GitHub Raw", base: RAW_BASE },
+  jsdelivr: { label: "gcore.jsdelivr.net", base: `https://gcore.jsdelivr.net/gh/${REPO}@main/` },
+  proxy: { label: "gh-proxy.com", base: `https://gh-proxy.com/${RAW_BASE}` },
+};
 const BATCH_SIZE = 54;
 const number = new Intl.NumberFormat("zh-CN");
 const filenameOrder = new Intl.Collator("zh-CN-u-co-pinyin", { numeric: true, sensitivity: "base" });
@@ -12,7 +18,9 @@ const pagination = document.querySelector("#pagination");
 const more = document.querySelector("#more");
 const template = document.querySelector("#card");
 const categories = document.querySelector(".categories");
+const sources = document.querySelector(".sources");
 const detail = document.querySelector("#detail");
+const detailRoute = document.querySelector("#detail-route");
 const detailCopy = document.querySelector("#detail-copy");
 const manual = document.querySelector("#manual");
 const manualUrl = document.querySelector("#manual-url");
@@ -23,6 +31,8 @@ let entries = [];
 let allByFilename = [];
 let matches = [];
 let category = "all";
+let source = "raw";
+let detailEntry = null;
 let rendered = 0;
 let searchTimer;
 let loaded = false;
@@ -43,8 +53,13 @@ function prepare(logo) {
   const readable = segments.map(segment => segment.replace(/[^\p{Script=Han}]+/gu, encodeURIComponent)).join("/");
   const file = segments.at(-1);
   const terms = [logo.name, file, logo.category, ...logo.aliases].map(normalize);
-  return { logo, file, terms, compactTerms: terms.map(compact), local: "./" + encoded,
-    raw: RAW_BASE + encoded, copyText: RAW_BASE + readable };
+  const urls = {};
+  const links = {};
+  for (const [id, item] of Object.entries(SOURCES)) {
+    urls[id] = item.base + readable;
+    links[id] = item.base + encoded;
+  }
+  return { logo, file, terms, compactTerms: terms.map(compact), local: "./" + encoded, urls, links };
 }
 
 function compareFilenames(a, b) {
@@ -78,7 +93,7 @@ async function copyUrl(url, button) {
   if (!button.isConnected || (button === detailCopy && detailCopy.dataset.url !== url)) return;
   clearTimeout(copyTimers.get(button));
   button.textContent = "Copied!";
-  copyStatus.textContent = "已复制原图链接";
+  copyStatus.textContent = "已复制图片直链";
   copyTimers.set(button, setTimeout(() => {
     button.textContent = "Copy URL";
     copyStatus.textContent = "";
@@ -91,8 +106,19 @@ function detailField(field, value) {
   element.hidden = element.previousElementSibling.hidden = !value;
 }
 
+function updateDetailUrl() {
+  if (!detailEntry) return;
+  const url = detailEntry.urls[source];
+  detail.querySelector("#detail-url").value = url;
+  detail.querySelector("#original").href = detailEntry.links[source];
+  detailCopy.dataset.url = url;
+  clearTimeout(copyTimers.get(detailCopy));
+  detailCopy.textContent = "Copy URL";
+}
+
 function showDetails(entry) {
-  const { logo, file, local, raw, copyText } = entry;
+  const { logo, file, local } = entry;
+  detailEntry = entry;
   setImage(detail.querySelector(".detail-image"), entry);
   detail.querySelector("#detail-title").textContent = logo.name;
   detailField("category", logo.category === "tv" ? "TV · 电视" : "Radio · 广播");
@@ -100,22 +126,19 @@ function showDetails(entry) {
   detailField("size", logo.width + " × " + logo.height);
   detailField("source", logo.source);
   detailField("usage", logo.usage);
+  detailRoute.value = source;
 
-  detail.querySelector("#detail-url").value = copyText;
-  detail.querySelector("#original").href = raw;
   const download = detail.querySelector("#download");
   download.href = local;
   download.download = file;
-  detailCopy.dataset.url = copyText;
-  clearTimeout(copyTimers.get(detailCopy));
-  detailCopy.textContent = "Copy URL";
+  updateDetailUrl();
   detail.showModal();
 }
 
 function makeCard(entry) {
   const card = template.content.firstElementChild.cloneNode(true);
   const preview = card.querySelector(".preview");
-  preview.href = entry.raw;
+  preview.href = entry.links[source];
   preview.setAttribute("aria-label", "打开原图（新标签页） · " + entry.logo.name);
   setImage(preview, entry);
   const name = card.querySelector(".name");
@@ -124,7 +147,7 @@ function makeCard(entry) {
   name.addEventListener("click", () => showDetails(entry));
   const copy = card.querySelector(".copy");
   copy.setAttribute("aria-label", "Copy URL · " + entry.logo.name);
-  copy.addEventListener("click", () => copyUrl(entry.copyText, copy));
+  copy.addEventListener("click", () => copyUrl(entry.urls[source], copy));
   return card;
 }
 
@@ -158,6 +181,17 @@ function filter() {
   appendBatch();
 }
 
+function selectSource(value) {
+  if (!(value in SOURCES)) return;
+  source = value;
+  for (const button of sources.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.source === value));
+  }
+  detailRoute.value = value;
+  updateDetailUrl();
+  if (loaded) filter();
+}
+
 function queueSearch() {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(filter, 140);
@@ -183,6 +217,11 @@ categories.addEventListener("click", event => {
   }
   filter();
 });
+sources.addEventListener("click", event => {
+  const button = event.target.closest("button[data-source]");
+  if (button) selectSource(button.dataset.source);
+});
+detailRoute.addEventListener("change", () => selectSource(detailRoute.value));
 more.addEventListener("click", () => appendBatch(document.activeElement === more));
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(([entry]) => {

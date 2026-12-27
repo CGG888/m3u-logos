@@ -1,5 +1,9 @@
 name: Deploy GitHub Pages
 
+# One-time setup in repository Settings > Pages > Build and deployment:
+# set Source to "GitHub Actions". If Pages is not enabled yet, you can instead
+# add a repository secret PAGES_ENABLE_TOKEN (PAT with `repo` scope or Pages write)
+# and this workflow will enable Pages automatically via configure-pages.
 on:
   push:
     branches: [main]
@@ -26,15 +30,15 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python scripts/validate.py
       - run: python scripts/build.py
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
@@ -50,6 +54,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/configure-pages@v5
+        with:
+          enablement: ${{ secrets.PAGES_ENABLE_TOKEN != '' }}
+          token: ${{ secrets.PAGES_ENABLE_TOKEN || github.token }}
       - name: Deploy Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4

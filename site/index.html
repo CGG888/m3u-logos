@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="搜索、预览和下载电视与广播台标，或复制原图链接。">
-  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="搜索、预览和下载电视与广播台标，或复制 GitHub Raw、gcore.jsdelivr.net、gh-proxy.com 原图链接。">
+  <meta name="color-scheme" content="light">
   <title>M3U Logos · 电视与广播台标库</title>
   <link rel="stylesheet" href="./gallery.css">
   <script type="module" src="./gallery.js"></script>
@@ -13,9 +13,10 @@
   <header class="top">
     <div class="shell top-inner">
       <a class="brand" href="./"><span class="mark" aria-hidden="true">▶</span>M3U Logos</a>
-      <nav class="top-links" aria-label="GitHub 项目">
-        <a class="repo-link studio-link" href="https://github.com/cachemiao/m3u-studio">M3U Studio <span aria-hidden="true">↗</span></a>
-        <a class="repo-link" href="https://github.com/cachemiao/m3u-logos">GitHub <span aria-hidden="true">↗</span></a>
+      <nav class="top-links" aria-label="项目导航">
+        <a class="repo-link" href="https://github.com/CGG888/m3u-logos">本仓库 <span aria-hidden="true">↗</span></a>
+        <a class="repo-link" href="https://github.com/CGG888/OmniIPTV_Engine">OmniIPTV_Engine <span aria-hidden="true">↗</span></a>
+        <a class="repo-link" href="https://github.com/CGG888/SrcBox">SrcBox <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -32,6 +33,18 @@
       </div>
     </section>
 
+    <section class="cdn-panel" aria-labelledby="cdn-title">
+      <div class="cdn-heading">
+        <h2 id="cdn-title">CDN 直链调取</h2>
+        <p>路径规则：<code>/tv/文件名.png</code>、<code>/radio/文件名.png</code>；中文与空格需 URL 编码。</p>
+      </div>
+      <ul class="cdn-list">
+        <li><span class="cdn-tag">GitHub Raw</span><code>https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png</code></li>
+        <li><span class="cdn-tag">gcore.jsdelivr.net</span><code>https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png</code></li>
+        <li><span class="cdn-tag">gh-proxy.com</span><code>https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png</code></li>
+      </ul>
+    </section>
+
     <section class="gallery" aria-labelledby="gallery-title">
       <div class="gallery-heading">
         <h2 id="gallery-title">台标库</h2>
@@ -42,6 +55,11 @@
           <button type="button" data-category="all" aria-pressed="true">All</button>
           <button type="button" data-category="tv" aria-pressed="false">TV</button>
           <button type="button" data-category="radio" aria-pressed="false">Radio</button>
+        </div>
+        <div class="sources" role="group" aria-label="图片直链线路">
+          <button type="button" data-source="raw" aria-pressed="true">Raw</button>
+          <button type="button" data-source="jsdelivr" aria-pressed="false">jsDelivr</button>
+          <button type="button" data-source="proxy" aria-pressed="false">gh-proxy</button>
         </div>
         <label class="search">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10.75" cy="10.75" r="6.25"/><path d="m15.5 15.5 4 4"/></svg>
@@ -57,9 +75,11 @@
     </section>
   </main>
   <footer class="shell footer">
-    <span>M3U Logos</span>
-    <a href="https://github.com/cachemiao/m3u-logos/blob/main/RESOURCE_POLICY.md">资源使用说明</a>
-    <a href="https://github.com/cachemiao/m3u-logos/issues">问题反馈</a>
+    <span>M3U Logos · 版权署名 cachemiao · GPL-2.0-only</span>
+    <a href="https://github.com/CGG888/m3u-logos/blob/main/RESOURCE_POLICY.md">资源使用说明</a>
+    <a href="https://github.com/CGG888/m3u-logos/issues">问题反馈</a>
+    <a href="https://github.com/CGG888/OmniIPTV_Engine">OmniIPTV_Engine</a>
+    <a href="https://github.com/CGG888/SrcBox">SrcBox</a>
   </footer>
 
   <template id="card">
@@ -89,7 +109,13 @@
       <dt>来源</dt><dd id="detail-source"></dd>
       <dt>使用说明</dt><dd id="detail-usage"></dd>
     </dl>
-    <label class="url-field" for="detail-url">Raw URL</label>
+    <label class="url-field" for="detail-route">直链线路</label>
+    <select id="detail-route" class="source-select">
+      <option value="raw">GitHub Raw</option>
+      <option value="jsdelivr">gcore.jsdelivr.net</option>
+      <option value="proxy">gh-proxy.com</option>
+    </select>
+    <label class="url-field" for="detail-url">图片直链</label>
     <input id="detail-url" class="url-input" readonly>
     <div class="detail-actions">
       <button id="detail-copy" class="action primary" type="button" lang="en">Copy URL</button>
@@ -100,7 +126,7 @@
   <dialog id="manual" aria-labelledby="manual-title">
     <form method="dialog" class="dialog-bar"><button class="close action" aria-label="关闭复制窗口">×</button></form>
     <h2 id="manual-title">手动复制链接</h2>
-    <label class="url-field" for="manual-url">请选择并复制以下 Raw URL。</label>
+    <label class="url-field" for="manual-url">请选择并复制以下图片直链。</label>
     <input id="manual-url" class="url-input" readonly>
   </dialog>
   <p class="sr-only" id="copy-status" role="status"></p>
