@@ -13,6 +13,7 @@ on:
       - 'data/channels.json'
       - 'tv/**'
       - 'radio/**'
+      - '4K频道台标/**'
       - 'scripts/**'
       - 'site/**'
       - 'tests/**'
@@ -35,6 +36,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
+      - run: python scripts/sync_logos.py
       - run: python -m unittest discover -s tests -v
       - run: python scripts/validate.py
       - run: python scripts/build.py

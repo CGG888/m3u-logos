@@ -34,15 +34,26 @@ def build(root=ROOT):
             aliases[logo["category"]][key(name)] = logo["id"]
     stats = {"total": len(logos), "tv": sum(x["category"] == "tv" for x in logos),
              "radio": sum(x["category"] == "radio" for x in logos), "built_at": timestamp}
+    logos_text = json.dumps({"version": 1, "built_at": timestamp, "total": len(logos), "logos": logos},
+                            ensure_ascii=False, indent=2) + "\n"
+    catalog_version = sha256(logos_text.encode("utf-8")).hexdigest()[:16]
     with tempfile.TemporaryDirectory(prefix=".build-", dir=root) as temporary:
         output = Path(temporary)
         site = root / "site"
         if site.is_dir():
             copy_gallery(site, output)
+            gallery_js = output / "gallery.js"
+            if gallery_js.is_file():
+                script = gallery_js.read_text(encoding="utf-8")
+                original = '"./api/v1/logos.json"'
+                if original in script:
+                    gallery_js.write_text(
+                        script.replace(original, f'"./api/v1/logos.json?v={catalog_version}"'),
+                        encoding="utf-8")
         api = output / "api/v1"
         api.mkdir(parents=True)
+        (api / "logos.json").write_text(logos_text, "utf-8")
         for filename, content in {
-            "logos.json": {"version": 1, "built_at": timestamp, "total": len(logos), "logos": logos},
             "aliases.json": {"version": 1, "normalization": "NFKC+strip+casefold", "aliases": aliases},
             "stats.json": stats,
         }.items():

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "built_at": "2026-10-14T14:07:38+00:00",
-  "total": 1292,
+  "built_at": "2026-12-27T12:06:37+00:00",
+  "total": 1315,
   "logos": [
     {
       "id": "radio-1b6fc0d7a7897902",
@@ -1152,6 +1152,20 @@
       "sha256": "61c180b900e459e1edcc9309dbdb891512f25afb4ccca7c889875d7aa3904bc5"
     },
     {
+      "id": "tv-083bf7ab731b27b7",
+      "name": "苏州4K频道",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/苏州4K频道.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "dd130d04aa6d7adfb559ecf212a28907f867c27689c0aaa36330e9c3fef1b1b8"
+    },
+    {
       "id": "tv-0852f5c9618813eb",
       "name": "辽宁教育青少",
       "aliases": [],
@@ -1654,6 +1668,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "9f3dc14857c124a95d17632864a4d3b313b96341bd52fd730962fb0c6c85932d"
+    },
+    {
+      "id": "tv-1019a3037082807d",
+      "name": "广东卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/广东卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "281961a1c5abd65cb2402f45503f0acce48f8f7bf7793c102777f0e569e43863"
     },
     {
       "id": "tv-102a37b3f852cb51",
@@ -2480,6 +2508,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "d4cf59e035d6c8d163aa4af78db6c7adcdff5b68ee4f3eaa23abe65d5f60c36f"
+    },
+    {
+      "id": "tv-1e65fd909802a49e",
+      "name": "四川卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/四川卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "c115c1206a7dfec6966e1d02e0d1514e9d03b069ec2b1d64156ff59914a71cbf"
     },
     {
       "id": "tv-1e82751f0ae59186",
@@ -3952,6 +3994,20 @@
       "sha256": "800c3f632767be8b695634d9cbd234896d9a2a42591d32875b48c98f9e61d9d6"
     },
     {
+      "id": "tv-35b195a834352359",
+      "name": "BRTV体育休闲4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/BRTV体育休闲4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "433629ba4963b6bbf46570b19d2e571636f44321f47b7f14ed342b60d9d72458"
+    },
+    {
       "id": "tv-36054965457a9970",
       "name": "CCTV4欧洲",
       "aliases": [],
@@ -4414,6 +4470,20 @@
       "sha256": "99349a56316e66065a0a66e693d69f12538b2b3961ba02f07f24abaf83e336d0"
     },
     {
+      "id": "tv-3de758771f93bde4",
+      "name": "广东4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/广东4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "4da52361a01a99360d7c15b7c63885692275129b048fac105a08c5c2f9eb429d"
+    },
+    {
       "id": "tv-3e35c2052d3a5256",
       "name": "河北石家庄城市服务",
       "aliases": [],
@@ -4790,6 +4860,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "98b135ef7e87f3330afbc5e20cb608657bc98483081609699e91771e8d6bbb04"
+    },
+    {
+      "id": "tv-457ada1c115c1b68",
+      "name": "南国都市4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/南国都市4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "7dcd9a63333fd407ba82f38605a66774b46a54ad1c2ccb14e6c1c99cc00b232f"
     },
     {
       "id": "tv-45c67f6f1a64fcf6",
@@ -5562,6 +5646,34 @@
       "sha256": "ef43450e728a752a5fa09f6ffe8cabef88fcf3e2a25f521f55ce1cc1bb8d126d"
     },
     {
+      "id": "tv-53cc927faabc8405",
+      "name": "东方卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/东方卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "0dec10f48331c01713766d94ea7fb19320723c13b04d71e4356080beb55687be"
+    },
+    {
+      "id": "tv-53e44920fc156182",
+      "name": "江苏卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/江苏卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "2fbe6405d031d0c52669f239c2e0aca3a0800dea0daeff00e2b0241b1644d4b3"
+    },
+    {
       "id": "tv-543ab63febf60d12",
       "name": "河南卫视春",
       "aliases": [],
@@ -6332,6 +6444,20 @@
       "sha256": "4c4770a365264db8e3300d7a88df2ace060312d1d54a763d516309726e650853"
     },
     {
+      "id": "tv-6121f8c372bcb271",
+      "name": "天津卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/天津卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "2f40b72fc1fdd097d853bd1ce070f4ab779aaa62d248c80791c38bb43a6d8949"
+    },
+    {
       "id": "tv-612fdca7b7cdfa48",
       "name": "江苏赣榆电视台",
       "aliases": [],
@@ -6470,6 +6596,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "58c141402308d1fc3c795cb267b9373f8e40ae9a17d5ffa217e552b4ce5ce194"
+    },
+    {
+      "id": "tv-6322a32d75dc7b79",
+      "name": "欢笑剧场4K_旧版台标",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/欢笑剧场4K_旧版台标.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "03efc32c81cb58e7ff4a3a6d0ac1767a5e87e892972a4518d0e5f6e85318ccfe"
     },
     {
       "id": "tv-633c6e756a512877",
@@ -7408,6 +7548,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "1ab9931af97484e8de0884473a2701a33a555acf9b32f5080008d9f4985ae717"
+    },
+    {
+      "id": "tv-7156852eb3fe837a",
+      "name": "深圳卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/深圳卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "c4ee3608da06f8c6e1b57c0b4e05f3cc5c3a91b46c19071b3a65297cee572234"
     },
     {
       "id": "tv-71b2e71180b6b631",
@@ -8684,6 +8838,20 @@
       "sha256": "14a09db583cfeb101773b986bf336f4e6690ab04b75cc9421e88d319141f95f1"
     },
     {
+      "id": "tv-863055fc339cfd18",
+      "name": "贵州卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/贵州卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "bb4f80118573cf7fb808a85319372b0240d0b9e17605ae7db937a2767b61e933"
+    },
+    {
       "id": "tv-86cc102b748da1af",
       "name": "辽宁朝阳融媒",
       "aliases": [],
@@ -9412,6 +9580,20 @@
       "sha256": "4560d9fc5ce5d80098f6e67b9d9f99a20ddea193621ef383fb3dddff0f6096fd"
     },
     {
+      "id": "tv-93c9161272bdec7a",
+      "name": "多彩文体4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/多彩文体4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "e17fa348cd826fe5e6b428898bec42bca3cf3d78960965a39a7f56d5a409fa70"
+    },
+    {
       "id": "tv-93d34407a45717d3",
       "name": "辽宁都市",
       "aliases": [],
@@ -9480,6 +9662,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "97e25c6a2a25d236f940fcb8ec6ce2d9d09d2888b7f636f1522d4fbb12fb052b"
+    },
+    {
+      "id": "tv-9441cd0d5fdfa12b",
+      "name": "CCTV-16奥林匹克4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/CCTV-16奥林匹克4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "a30bd4ef84002027b19a4270315b0f2878e000d622081d08d7e8bed23aaac7e6"
     },
     {
       "id": "tv-9494207cba1683a6",
@@ -10392,6 +10588,20 @@
       "sha256": "8ae7ae7ba0805780a8bba164bdde1ea438827c97d25fd932881de6335791cb55"
     },
     {
+      "id": "tv-a3f179f7bc27e42d",
+      "name": "湖南卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/湖南卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "685014411db83d54ee9e51146b500837d78c647f3a17b0e0154467ed8094ba69"
+    },
+    {
       "id": "tv-a542203436a714d3",
       "name": "辽宁阜阳都市文艺",
       "aliases": [],
@@ -10588,6 +10798,20 @@
       "sha256": "65db354f33d7e567ee52e66819d426497ad366d9ce68fd52eae63ea8a165aeaa"
     },
     {
+      "id": "tv-a6fc6822b0e29ca0",
+      "name": "重庆卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/重庆卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "24ef79d8e659800375d0f374b5ef6129f89cf2368d95b60a80df5cd5b9b4d529"
+    },
+    {
       "id": "tv-a71e0379d8ddd851",
       "name": "内蒙古巴彦淖尔影视娱乐",
       "aliases": [],
@@ -10670,6 +10894,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "8382bcd0f1652694ec6acb273153634e089dd66272082e7066ec3b24224d9dd1"
+    },
+    {
+      "id": "tv-a88e7819f00fdc8d",
+      "name": "北京卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/北京卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "d66bb05a7bb0c31c612a487dbe0434f43efa9dc8ae0f011830bcc91728e9fbb5"
     },
     {
       "id": "tv-a8918ab035b73f61",
@@ -13304,6 +13542,20 @@
       "sha256": "a4f68b1937d50d996e3f990465ae26eec3701c691036a870b6d41274adfc91ba"
     },
     {
+      "id": "tv-cctv-4k",
+      "name": "CCTV-4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/CCTV-4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "723ff046dc54ef05365c42e013d63d3d1ad79b63deec851c79ee7a92885b034f"
+    },
+    {
       "id": "tv-cctv1",
       "name": "CCTV1",
       "aliases": [],
@@ -14004,6 +14256,20 @@
       "sha256": "f377fa53637e1e46039e5ebc1337d4cb70d612e6d73bacae0029bd29ea07a131"
     },
     {
+      "id": "tv-d0cd2df0572305c0",
+      "name": "辽宁卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/辽宁卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "276d960db0c15e0c8f67d2526e1d794b4e8691564c5b30701f6dab4e69817ef2"
+    },
+    {
       "id": "tv-d0dd283f84cbb6ad",
       "name": "湖北教育",
       "aliases": [],
@@ -14492,6 +14758,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "04b794e3717cf8d514eda76bc52d7d63240c45b1582da12862c777350af76462"
+    },
+    {
+      "id": "tv-da2a270d693c8a05",
+      "name": "求索纪录4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/求索纪录4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "a092107472f71cfc792bca7bea07ffefa47737abaf7be63cde8e532cd403988d"
     },
     {
       "id": "tv-da572008254b8d1c",
@@ -15080,6 +15360,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "61f0241db94f63991bfc7493c9e4ab1305d37107582574ddb1319fed49354497"
+    },
+    {
+      "id": "tv-e1246cf8cf4935fe",
+      "name": "山东卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/山东卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "255966624450ce37bb223fa6a370d90fa4737fa863114d0fe50419ae9e27eb2f"
     },
     {
       "id": "tv-e1545a1f3784cc49",
@@ -16188,6 +16482,20 @@
       "sha256": "eeab5876ba66c81aab66aedf366e2552f168c054c726c719a1e9c8cd8109eb2a"
     },
     {
+      "id": "tv-f0ed9caf5a41f42e",
+      "name": "浙江卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/浙江卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "1f9ad788e256912caef41c635a1e4cf2be296737cbaa2c9b561ed44b57cd83c5"
+    },
+    {
       "id": "tv-f11e6227abb1393d",
       "name": "湖北罗田综合",
       "aliases": [],
@@ -16662,6 +16970,20 @@
       "height": 180,
       "transparent": true,
       "sha256": "66b441bcf138efc6cb3e9eb16a56ec8d1cca98644e1046fff7b2b649bd38e578"
+    },
+    {
+      "id": "tv-f76f3db8bbca2144",
+      "name": "江西卫视4K",
+      "aliases": [],
+      "category": "tv",
+      "region": "",
+      "path": "/tv/江西卫视4K.png",
+      "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+      "usage": "资源使用条件待维护者确认",
+      "width": 300,
+      "height": 180,
+      "transparent": true,
+      "sha256": "04b70364fede4862faf2e9af355ebdcfde8352ef8730b7a165630d96aff54970"
     },
     {
       "id": "tv-f7a0a64487613eac",

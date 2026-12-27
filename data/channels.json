@@ -11626,5 +11626,212 @@
     "aliases": [],
     "source": "cachemiao 提供的本地补充台标",
     "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-35b195a834352359",
+    "name": "BRTV体育休闲4K",
+    "category": "tv",
+    "file": "BRTV体育休闲4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-9441cd0d5fdfa12b",
+    "name": "CCTV-16奥林匹克4K",
+    "category": "tv",
+    "file": "CCTV-16奥林匹克4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-cctv-4k",
+    "name": "CCTV-4K",
+    "category": "tv",
+    "file": "CCTV-4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-53cc927faabc8405",
+    "name": "东方卫视4K",
+    "category": "tv",
+    "file": "东方卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-a88e7819f00fdc8d",
+    "name": "北京卫视4K",
+    "category": "tv",
+    "file": "北京卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-457ada1c115c1b68",
+    "name": "南国都市4K",
+    "category": "tv",
+    "file": "南国都市4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-1e65fd909802a49e",
+    "name": "四川卫视4K",
+    "category": "tv",
+    "file": "四川卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-93c9161272bdec7a",
+    "name": "多彩文体4K",
+    "category": "tv",
+    "file": "多彩文体4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-6121f8c372bcb271",
+    "name": "天津卫视4K",
+    "category": "tv",
+    "file": "天津卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-e1246cf8cf4935fe",
+    "name": "山东卫视4K",
+    "category": "tv",
+    "file": "山东卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-3de758771f93bde4",
+    "name": "广东4K",
+    "category": "tv",
+    "file": "广东4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-1019a3037082807d",
+    "name": "广东卫视4K",
+    "category": "tv",
+    "file": "广东卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-6322a32d75dc7b79",
+    "name": "欢笑剧场4K_旧版台标",
+    "category": "tv",
+    "file": "欢笑剧场4K_旧版台标.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-da2a270d693c8a05",
+    "name": "求索纪录4K",
+    "category": "tv",
+    "file": "求索纪录4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-53e44920fc156182",
+    "name": "江苏卫视4K",
+    "category": "tv",
+    "file": "江苏卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-f76f3db8bbca2144",
+    "name": "江西卫视4K",
+    "category": "tv",
+    "file": "江西卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-f0ed9caf5a41f42e",
+    "name": "浙江卫视4K",
+    "category": "tv",
+    "file": "浙江卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-7156852eb3fe837a",
+    "name": "深圳卫视4K",
+    "category": "tv",
+    "file": "深圳卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-a3f179f7bc27e42d",
+    "name": "湖南卫视4K",
+    "category": "tv",
+    "file": "湖南卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-083bf7ab731b27b7",
+    "name": "苏州4K频道",
+    "category": "tv",
+    "file": "苏州4K频道.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-863055fc339cfd18",
+    "name": "贵州卫视4K",
+    "category": "tv",
+    "file": "贵州卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-d0cd2df0572305c0",
+    "name": "辽宁卫视4K",
+    "category": "tv",
+    "file": "辽宁卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
+  },
+  {
+    "id": "tv-a6fc6822b0e29ca0",
+    "name": "重庆卫视4K",
+    "category": "tv",
+    "file": "重庆卫视4K.png",
+    "aliases": [],
+    "source": "国内4K频道台标包（公开 IPTV 图标库整理）",
+    "usage": "资源使用条件待维护者确认"
   }
 ]
