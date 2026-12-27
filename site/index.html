@@ -33,53 +33,149 @@
       </div>
     </section>
 
-    <section class="cdn-panel" aria-labelledby="cdn-title">
-      <div class="cdn-heading">
-        <h2 id="cdn-title">CDN 直链调取</h2>
-        <p>路径规则：<code>/tv/文件名.png</code>、<code>/radio/文件名.png</code>；文件名区分大小写，中文与空格需 URL 编码。</p>
+    <div class="tabs segmented" role="tablist" aria-label="内容切换">
+      <button type="button" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="true" tabindex="0" data-tab="guide">说明</button>
+      <button type="button" role="tab" id="tab-icons" aria-controls="panel-icons" aria-selected="false" tabindex="-1" data-tab="icons">图标 <span id="tab-icons-count" class="tab-count"></span></button>
+    </div>
+
+    <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0">
+    <section class="guide" aria-labelledby="routes-title">
+      <div class="section-head">
+        <h2 id="routes-title">三条直链线路</h2>
+        <p>拼接公式：<code>&lt;URL 前缀&gt; + logos.json 的 path</code>（<code>path</code> 已含开头 <code>/</code>）；三条线路均支持图标与 JSON 索引。</p>
       </div>
-      <ul class="cdn-list">
-        <li>
-          <span class="cdn-tag">GitHub Raw</span>
-          <div class="cdn-entry">
-            <code>https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png</code>
-            <span class="cdn-desc">源站直链，内容实时，适合校验或直接取最新版本。</span>
-          </div>
-        </li>
-        <li>
-          <span class="cdn-tag">gcore.jsdelivr.net</span>
-          <div class="cdn-entry">
-            <code>https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png</code>
-            <span class="cdn-desc">jsDelivr Gcore CDN 加速，适合播放器与批量加载；<code>@main</code> 可换成固定 commit/tag 锁定版本。</span>
-          </div>
-        </li>
-        <li>
-          <span class="cdn-tag">gh-proxy.com</span>
-          <div class="cdn-entry">
-            <code>https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png</code>
-            <span class="cdn-desc">GitHub 加速代理，适合直连源站受限的网络环境。</span>
-          </div>
-        </li>
-      </ul>
-      <p class="cdn-note">拼接公式：<code>&lt;URL 前缀&gt; + logos.json 的 path</code>；JSON 索引同样支持三条线路（如 <code>https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/data/logos.json</code>）。中文文件名示例：<code>/radio/文艺之声.png</code> → <code>/radio/%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png</code>。CDN 缓存可能有同步延迟，第三方代理可用性以实际访问为准。</p>
+      <div class="table-wrap">
+        <table class="route-table">
+          <thead>
+            <tr>
+              <th scope="col">线路</th>
+              <th scope="col">访问入口（URL 前缀）</th>
+              <th scope="col">使用场景</th>
+              <th scope="col">关键参数 / 字段</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">GitHub Raw</th>
+              <td data-label="访问入口（URL 前缀）"><code>https://raw.githubusercontent.com/CGG888/m3u-logos/main</code></td>
+              <td data-label="使用场景">源站直链、实时更新；适合校验与取最新版本</td>
+              <td data-label="关键参数 / 字段">分支 <code>main</code>；<code>path</code> 需 URL 编码</td>
+            </tr>
+            <tr>
+              <th scope="row">gcore.jsdelivr.net</th>
+              <td data-label="访问入口（URL 前缀）"><code>https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main</code></td>
+              <td data-label="使用场景">jsDelivr Gcore CDN 加速；适合播放器与前端批量加载</td>
+              <td data-label="关键参数 / 字段"><code>@main</code> 可换 commit/tag 锁版本；CDN 缓存可能延迟</td>
+            </tr>
+            <tr>
+              <th scope="row">gh-proxy.com</th>
+              <td data-label="访问入口（URL 前缀）"><code>https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main</code></td>
+              <td data-label="使用场景">GitHub 加速代理；适合直连源站受限的网络</td>
+              <td data-label="关键参数 / 字段">代理前缀后接完整 Raw URL；可用性依赖代理服务</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>同一图标的三种调取示例</h3>
+      <pre class="code"><code># GitHub Raw
+https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png
+# gcore.jsdelivr.net
+https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png
+# gh-proxy.com
+https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png</code></pre>
+
     </section>
 
+    <section class="guide" aria-labelledby="resources-title">
+      <div class="section-head">
+        <h2 id="resources-title">图标资源与调取说明</h2>
+        <p>通过索引获取资源路径，再按上表任一线路拼接为图片直链。</p>
+      </div>
+
+      <h3>路径规则</h3>
+      <ul class="guide-list">
+        <li>图片平铺在 <code>tv/</code>（电视）或 <code>radio/</code>（广播）目录下，不设子目录；文件名区分大小写，统一 <code>.png</code>、300×180。</li>
+        <li><code>data/logos.json</code> 中每条记录的 <code>path</code> 即资源路径，例如 <code>/tv/CCTV1.png</code>、<code>/radio/文艺之声.png</code>。</li>
+        <li>含中文、空格或特殊字符的文件名须 URL 编码：<code>文艺之声.png</code> → <code>%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png</code>；广播台标编码后调取示例：<code>https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/radio/%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png</code>。</li>
+      </ul>
+
+      <h3>关键字段与访问入口</h3>
+      <div class="table-wrap">
+        <table class="route-table index-table">
+          <thead>
+            <tr>
+              <th scope="col">文件</th>
+              <th scope="col">关键字段 / 内容</th>
+              <th scope="col">访问入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>logos.json</code></th>
+              <td data-label="关键字段 / 内容"><code>id</code>、<code>name</code>、<code>aliases</code>、<code>category</code>、<code>path</code>、<code>source</code>、<code>usage</code>、<code>width</code>、<code>height</code>、<code>transparent</code>、<code>sha256</code></td>
+              <td data-label="访问入口"><code>data/logos.json</code>（站点：<code>api/v1/logos.json</code>）</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>aliases.json</code></th>
+              <td data-label="关键字段 / 内容">频道名称及别名到 ID 的映射</td>
+              <td data-label="访问入口"><code>data/aliases.json</code>（站点：<code>api/v1/aliases.json</code>）</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>stats.json</code></th>
+              <td data-label="关键字段 / 内容"><code>total</code>、<code>tv</code>、<code>radio</code>、<code>built_at</code> 数量统计</td>
+              <td data-label="访问入口"><code>data/stats.json</code>（站点：<code>api/v1/stats.json</code>）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-note">三个文件均可拼接到上表任一 URL 前缀后访问，例如 <code>https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/data/logos.json</code>。</p>
+
+      <h3>展示规则</h3>
+      <ul class="guide-list">
+        <li>台标统一 300×180 PNG，透明背景优先（非透明素材会提示人工确认）。</li>
+        <li>站点缩略图从本地 <code>./&lt;编码后 path&gt;</code> 加载；卡片「Copy URL」与详情「打开原图」使用当前所选线路。</li>
+        <li>站点通过「说明 / 图标」标签切换分别展示调取说明与台标列表；列表支持按分类筛选、关键词搜索、每页数量设置与页码切换。</li>
+      </ul>
+
+      <h3>M3U 与程序化示例</h3>
+      <pre class="code"><code>#EXTINF:-1 tvg-logo="https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png",CCTV-1 综合
+频道播放地址
+#EXTINF:-1 tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/radio/1FM.png",1FM
+频道播放地址</code></pre>
+      <pre class="code"><code>const BASE = "https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main";
+const url = BASE + "/" + logo.path.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");</code></pre>
+    </section>
+    </div>
+
+    <div id="panel-icons" role="tabpanel" aria-labelledby="tab-icons" tabindex="0" hidden>
     <section class="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-heading">
+      <div class="section-head">
         <h2 id="gallery-title">台标库</h2>
         <p id="results" role="status">正在加载台标…</p>
       </div>
       <div class="controls">
-        <div class="categories" role="group" aria-label="台标分类">
+        <div class="categories segmented" role="group" aria-label="台标分类">
           <button type="button" data-category="all" aria-pressed="true">All</button>
           <button type="button" data-category="tv" aria-pressed="false">TV</button>
           <button type="button" data-category="radio" aria-pressed="false">Radio</button>
         </div>
-        <div class="sources" role="group" aria-label="图片直链线路">
+        <div class="sources segmented" role="group" aria-label="图片直链线路">
           <button type="button" data-source="raw" aria-pressed="true">Raw</button>
           <button type="button" data-source="jsdelivr" aria-pressed="false">jsDelivr</button>
           <button type="button" data-source="proxy" aria-pressed="false">gh-proxy</button>
         </div>
+        <label class="page-size" for="page-size">
+          <span>每页</span>
+          <select id="page-size" aria-label="每页显示数量">
+            <option value="24">24</option>
+            <option value="36">36</option>
+            <option value="48" selected>48</option>
+            <option value="72">72</option>
+            <option value="96">96</option>
+          </select>
+          <span>个</span>
+        </label>
         <label class="search">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10.75" cy="10.75" r="6.25"/><path d="m15.5 15.5 4 4"/></svg>
           <input id="search" type="search" aria-label="搜索频道名称、别名或文件名" placeholder="搜索频道名称、别名或文件名">
@@ -88,10 +184,14 @@
       <noscript><p class="message">请启用 JavaScript 以浏览台标。</p></noscript>
       <p class="message" id="message" hidden></p>
       <ul id="grid" class="grid" aria-label="台标"></ul>
-      <div id="pagination" class="pagination" hidden>
-        <button id="more" class="action" type="button">加载更多</button>
-      </div>
+      <nav id="pagination" class="pagination" aria-label="分页导航" hidden>
+        <button id="prev-page" class="action page-nav" type="button">上一页</button>
+        <ul id="page-list" class="page-list" aria-label="页码"></ul>
+        <button id="next-page" class="action page-nav" type="button">下一页</button>
+      </nav>
+      <p id="page-status" class="page-status" role="status" hidden></p>
     </section>
+    </div>
   </main>
   <footer class="shell footer">
     <span>M3U Logos · 版权署名 cachemiao · GPL-2.0-only · 致谢 cachemiao（原项目 cachemiao/m3u-logos）</span>

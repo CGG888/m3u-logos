@@ -5,7 +5,8 @@ const SOURCES = {
   jsdelivr: { label: "gcore.jsdelivr.net", base: `https://gcore.jsdelivr.net/gh/${REPO}@main/` },
   proxy: { label: "gh-proxy.com", base: `https://gh-proxy.com/${RAW_BASE}` },
 };
-const BATCH_SIZE = 54;
+const PAGE_SIZES = [24, 36, 48, 72, 96];
+const DEFAULT_PAGE_SIZE = 48;
 const number = new Intl.NumberFormat("zh-CN");
 const filenameOrder = new Intl.Collator("zh-CN-u-co-pinyin", { numeric: true, sensitivity: "base" });
 const startsWithHan = /^\p{Script=Han}/u;
@@ -15,7 +16,15 @@ const grid = document.querySelector("#grid");
 const results = document.querySelector("#results");
 const message = document.querySelector("#message");
 const pagination = document.querySelector("#pagination");
-const more = document.querySelector("#more");
+const prevPage = document.querySelector("#prev-page");
+const nextPage = document.querySelector("#next-page");
+const pageList = document.querySelector("#page-list");
+const pageStatus = document.querySelector("#page-status");
+const pageSize = document.querySelector("#page-size");
+const tabs = document.querySelector(".tabs");
+const panelGuide = document.querySelector("#panel-guide");
+const panelIcons = document.querySelector("#panel-icons");
+const tabIconsCount = document.querySelector("#tab-icons-count");
 const template = document.querySelector("#card");
 const categories = document.querySelector(".categories");
 const sources = document.querySelector(".sources");
@@ -33,7 +42,8 @@ let matches = [];
 let category = "all";
 let source = "raw";
 let detailEntry = null;
-let rendered = 0;
+let perPage = DEFAULT_PAGE_SIZE;
+let page = 1;
 let searchTimer;
 let loaded = false;
 let composing = false;
@@ -151,20 +161,95 @@ function makeCard(entry) {
   return card;
 }
 
-function appendBatch(focusNew = false) {
-  if (rendered >= matches.length) return;
-  const next = matches.slice(rendered, rendered + BATCH_SIZE);
-  grid.append(...next.map(makeCard));
-  rendered += next.length;
-  pagination.hidden = rendered >= matches.length;
-  if (focusNew || (pagination.hidden && document.activeElement === more)) {
-    grid.children[rendered - next.length].querySelector(".name").focus();
+function pageNumbers(current, total) {
+  const shown = new Set([1, total]);
+  for (let i = current - 1; i <= current + 1; i++) {
+    if (i >= 1 && i <= total) shown.add(i);
+  }
+  const sorted = [...shown].sort((a, b) => a - b);
+  const items = [];
+  for (let i = 0; i < sorted.length; i++) {
+    if (i > 0 && sorted[i] - sorted[i - 1] > 1) items.push("…");
+    items.push(sorted[i]);
+  }
+  return items;
+}
+
+function renderPagination() {
+  const totalPages = Math.max(1, Math.ceil(matches.length / perPage));
+  page = Math.min(Math.max(1, page), totalPages);
+  const start = (page - 1) * perPage;
+  const end = Math.min(start + perPage, matches.length);
+  results.textContent = number.format(matches.length) + " 个台标";
+  pageStatus.textContent = matches.length
+    ? `第 ${number.format(page)} / ${number.format(totalPages)} 页 · 显示 ${number.format(start + 1)}–${number.format(end)} 个`
+    : "暂无匹配台标";
+  pagination.hidden = matches.length === 0;
+  pageStatus.hidden = matches.length === 0;
+  if (!matches.length) return;
+
+  prevPage.disabled = page <= 1;
+  nextPage.disabled = page >= totalPages;
+  prevPage.setAttribute("aria-disabled", String(prevPage.disabled));
+  nextPage.setAttribute("aria-disabled", String(nextPage.disabled));
+
+  const fragment = document.createDocumentFragment();
+  for (const item of pageNumbers(page, totalPages)) {
+    const li = document.createElement("li");
+    if (item === "…") {
+      li.className = "page-ellipsis";
+      li.textContent = "…";
+    } else {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "action page-btn";
+      button.textContent = number.format(item);
+      button.dataset.page = String(item);
+      button.setAttribute("aria-label", `第 ${item} 页`);
+      if (item === page) button.setAttribute("aria-current", "page");
+      li.append(button);
+    }
+    fragment.append(li);
+  }
+  pageList.replaceChildren(fragment);
+}
+
+function renderPage(scroll = false) {
+  const start = (page - 1) * perPage;
+  grid.replaceChildren(...matches.slice(start, start + perPage).map(makeCard));
+  message.textContent = "没有匹配的台标，请试试其他关键词或切换分类。";
+  message.hidden = matches.length > 0;
+  renderPagination();
+  if (scroll && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelector(".gallery").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function goToPage(next) {
+  const totalPages = Math.max(1, Math.ceil(matches.length / perPage));
+  const target = Math.min(Math.max(1, next), totalPages);
+  if (target === page) return;
+  page = target;
+  renderPage(true);
+}
+
+function readPageSize() {
+  const value = Number(pageSize.value);
+  return PAGE_SIZES.includes(value) ? value : DEFAULT_PAGE_SIZE;
+}
+
+function savePageSize() {
+  try {
+    localStorage.setItem("m3u-logos-page-size", String(perPage));
+  } catch {
+    // Storage may be unavailable in private browsing.
   }
 }
 
 function filter() {
   clearTimeout(searchTimer);
   if (!loaded) return;
+  page = 1;
   const tokens = normalize(search.value).split(/\s+/).filter(Boolean).map(value => [value, compact(value)]);
   const catalog = category === "all" ? allByFilename : entries;
   matches = catalog.filter(entry =>
@@ -172,13 +257,7 @@ function filter() {
     tokens.every(([value, joined]) => entry.terms.some(term => term.includes(value)) ||
       (joined && entry.compactTerms.some(term => term.includes(joined))))
   );
-  grid.replaceChildren();
-  rendered = 0;
-  results.textContent = number.format(matches.length) + " 个台标";
-  message.textContent = "没有匹配的台标，请试试其他关键词或切换分类。";
-  message.hidden = matches.length > 0;
-  pagination.hidden = true;
-  appendBatch();
+  renderPage();
 }
 
 function selectSource(value) {
@@ -192,10 +271,50 @@ function selectSource(value) {
   if (loaded) filter();
 }
 
+function selectTab(name, updateHash = true) {
+  const target = name === "icons" ? "icons" : "guide";
+  for (const button of tabs.querySelectorAll('button[role="tab"]')) {
+    const active = button.dataset.tab === target;
+    button.setAttribute("aria-selected", String(active));
+    button.tabIndex = active ? 0 : -1;
+  }
+  panelGuide.hidden = target !== "guide";
+  panelIcons.hidden = target !== "icons";
+  if (updateHash) history.replaceState(null, "", "#" + target);
+}
+
 function queueSearch() {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(filter, 140);
 }
+
+try {
+  const saved = Number(localStorage.getItem("m3u-logos-page-size"));
+  if (PAGE_SIZES.includes(saved)) pageSize.value = String(saved);
+} catch {
+  // Ignore unavailable storage.
+}
+perPage = readPageSize();
+selectTab(location.hash === "#icons" ? "icons" : "guide", false);
+
+tabs.addEventListener("click", event => {
+  const button = event.target.closest('button[role="tab"]');
+  if (button) selectTab(button.dataset.tab);
+});
+tabs.addEventListener("keydown", event => {
+  const buttons = [...tabs.querySelectorAll('button[role="tab"]')];
+  const current = buttons.findIndex(button => button.getAttribute("aria-selected") === "true");
+  let next = current;
+  if (event.key === "ArrowRight") next = (current + 1) % buttons.length;
+  else if (event.key === "ArrowLeft") next = (current - 1 + buttons.length) % buttons.length;
+  else if (event.key === "Home") next = 0;
+  else if (event.key === "End") next = buttons.length - 1;
+  else return;
+  event.preventDefault();
+  selectTab(buttons[next].dataset.tab);
+  buttons[next].focus();
+});
+window.addEventListener("hashchange", () => selectTab(location.hash === "#icons" ? "icons" : "guide", false));
 
 search.addEventListener("compositionstart", () => {
   composing = true;
@@ -222,13 +341,18 @@ sources.addEventListener("click", event => {
   if (button) selectSource(button.dataset.source);
 });
 detailRoute.addEventListener("change", () => selectSource(detailRoute.value));
-more.addEventListener("click", () => appendBatch(document.activeElement === more));
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) appendBatch();
-  }, { rootMargin: "160px" });
-  observer.observe(pagination);
-}
+pageSize.addEventListener("change", () => {
+  perPage = readPageSize();
+  savePageSize();
+  page = 1;
+  renderPage();
+});
+prevPage.addEventListener("click", () => goToPage(page - 1));
+nextPage.addEventListener("click", () => goToPage(page + 1));
+pageList.addEventListener("click", event => {
+  const button = event.target.closest("button[data-page]");
+  if (button) goToPage(Number(button.dataset.page));
+});
 
 detailCopy.addEventListener("click", () => copyUrl(detailCopy.dataset.url, detailCopy));
 detail.querySelector("#detail-url").addEventListener("focus", event => event.target.select());
@@ -244,6 +368,7 @@ async function loadCatalog() {
     const tv = entries.filter(entry => entry.logo.category === "tv").length;
     document.querySelector("#tv-total").textContent = number.format(tv);
     document.querySelector("#radio-total").textContent = number.format(entries.length - tv);
+    tabIconsCount.textContent = number.format(entries.length);
     loaded = true;
     filter();
   } catch (error) {

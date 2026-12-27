@@ -13,37 +13,62 @@
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-A **TV and radio channel logo library** for IPTV players, playlist editors and M3U tools. Logos live in `tv/` and `radio/` as **300×180 PNG** files, with public **JSON indexes**.
+> A **TV and radio channel logo library** for IPTV players, playlist editors and M3U tools. `tv/` holds TV logos, `radio/` holds radio logos, all as **300×180 PNG** with public **JSON indexes**.
 
-**[Browse Logos Online](https://cgg888.github.io/m3u-logos/)** · [Download full library](https://github.com/CGG888/m3u-logos/archive/refs/heads/main.zip) · [Report an issue](https://github.com/CGG888/m3u-logos/issues)
+<p align="center">
+  <a href="https://cgg888.github.io/m3u-logos/"><strong>Browse Logos Online</strong></a>
+  · <a href="https://github.com/CGG888/m3u-logos/archive/refs/heads/main.zip">Download full library</a>
+  · <a href="https://github.com/CGG888/m3u-logos/issues">Report an issue</a>
+</p>
 
-## Use a logo URL
+---
+
+## Three Direct-Link Routes
+
+| Route | Access Entry (URL prefix) | Best for | Key Parameters / Fields |
+| --- | --- | --- | --- |
+| GitHub Raw | `https://raw.githubusercontent.com/CGG888/m3u-logos/main` | Origin source, always up to date; validation or latest version | Branch `main`; `path` must be URL-encoded |
+| gcore.jsdelivr.net | `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main` | jsDelivr Gcore CDN; players and bulk frontend loading | `@main` can be replaced with a commit/tag to pin a version; CDN cache may lag |
+| gh-proxy.com | `https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main` | Acceleration proxy when direct Raw access is restricted | Proxy prefix followed by full Raw URL; availability depends on the proxy |
+
+**Formula**: `<URL prefix> + path from logos.json` (`path` starts with `/`). All three routes serve both logos and JSON indexes.
+
+### Same Logo via Three Routes
+
+```text
+# GitHub Raw
+https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png
+# gcore.jsdelivr.net
+https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png
+# gh-proxy.com
+https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png
+```
+
+## Logo Resources and Retrieval
 
 ### Path rules
 
-- Files are flat under `tv/` or `radio/`, with no subdirectories. File names are case-sensitive and always `.png` (300×180).
+- Files are flat under `tv/` (TV) or `radio/` (radio), with no subdirectories. File names are case-sensitive and always `.png` (300×180).
 - Each record in `data/logos.json` has a `path` field, e.g. `/tv/CCTV1.png` or `/radio/文艺之声.png`.
-- URL-encode filenames containing Chinese characters, spaces or special characters, e.g. `文艺之声.png` → `%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png`.
+- URL-encode Chinese characters, spaces or special characters, e.g. `文艺之声.png` → `%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png`; encoded radio example: `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/radio/%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png`.
 
-### Three URL routes
+### Key Fields and Access Entries
 
-| Route | URL prefix | Example (CCTV1) | Best for |
-| --- | --- | --- | --- |
-| GitHub Raw | `https://raw.githubusercontent.com/CGG888/m3u-logos/main` | `https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png` | Origin source, always up to date; good for validation |
-| gcore.jsdelivr.net | `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main` | `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png` | jsDelivr Gcore CDN for players and bulk frontend loading; replace `@main` with a commit/tag to pin a version |
-| gh-proxy.com | `https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main` | `https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png` | Acceleration proxy when direct Raw access is restricted |
+| File | Key Fields / Contents | Access Entry |
+| --- | --- | --- |
+| `logos.json` | `id`, `name`, `aliases`, `category`, `path`, `source`, `usage`, `width`, `height`, `transparent`, `sha256` | `data/logos.json` (site: `api/v1/logos.json`) |
+| `aliases.json` | Channel names and aliases mapped to logo IDs | `data/aliases.json` (site: `api/v1/aliases.json`) |
+| `stats.json` | `total`, `tv`, `radio`, `built_at` | `data/stats.json` (site: `api/v1/stats.json`) |
 
-Build a URL as `<URL prefix> + path from logos.json` (`path` starts with `/`). JSON indexes work on all three routes too, e.g. `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/data/logos.json`. CDN caches may lag behind updates, and proxy availability depends on the third-party service.
+Append any of the three prefixes above to access these files, e.g. `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/data/logos.json`.
 
-### Examples
+### Display rules
 
-Radio logo with a Chinese filename, encoded and served via gcore.jsdelivr.net:
+- Logos are 300×180 PNG; transparent backgrounds are preferred (non-transparent assets trigger a manual check notice).
+- The site loads thumbnails locally from `./<encoded path>`; card "Copy URL" and dialog "打开原图" use the currently selected route.
+- The site uses "说明 / 图标" (Guide / Icons) tabs to separate the retrieval guide from the logo gallery; the gallery supports category filters, keyword search, configurable page size and page navigation.
 
-```text
-https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/radio/%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png
-```
-
-M3U playlist (TV via gcore.jsdelivr.net, radio via gh-proxy.com):
+### M3U and programmatic examples
 
 ```m3u
 #EXTINF:-1 tvg-logo="https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png",CCTV-1
@@ -52,20 +77,10 @@ CHANNEL_STREAM_URL
 CHANNEL_STREAM_URL
 ```
 
-Programmatic URL construction:
-
 ```js
 const BASE = "https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main";
 const url = BASE + "/" + logo.path.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
 ```
-
-## JSON indexes
-
-| File | Contents |
-| --- | --- |
-| [logos.json](https://raw.githubusercontent.com/CGG888/m3u-logos/main/data/logos.json) | Logo IDs, names, aliases, categories, image paths and sources |
-| [aliases.json](https://raw.githubusercontent.com/CGG888/m3u-logos/main/data/aliases.json) | Channel names and aliases mapped to logo IDs |
-| [stats.json](https://raw.githubusercontent.com/CGG888/m3u-logos/main/data/stats.json) | Logo counts |
 
 ## Contributions
 

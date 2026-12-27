@@ -13,37 +13,62 @@
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-供 IPTV 播放器、频道编辑器及 M3U 工具使用的台标库：`tv/` 为电视台标，`radio/` 为广播台标，统一 **300×180 PNG**，附带公开 **JSON 索引**。
+> 供 IPTV 播放器、频道编辑器及 M3U 工具使用的台标库。`tv/` 为电视台标，`radio/` 为广播台标，统一 **300×180 PNG**，附带公开 **JSON 索引**。
 
-**[在线浏览台标](https://cgg888.github.io/m3u-logos/)** · [下载完整资源库](https://github.com/CGG888/m3u-logos/archive/refs/heads/main.zip) · [问题反馈](https://github.com/CGG888/m3u-logos/issues)
+<p align="center">
+  <a href="https://cgg888.github.io/m3u-logos/"><strong>在线浏览台标</strong></a>
+  · <a href="https://github.com/CGG888/m3u-logos/archive/refs/heads/main.zip">下载完整资源库</a>
+  · <a href="https://github.com/CGG888/m3u-logos/issues">问题反馈</a>
+</p>
 
-## 引用台标
+---
+
+## 三条直链线路
+
+| 线路 | 访问入口（URL 前缀） | 使用场景 | 关键参数 / 字段 |
+| --- | --- | --- | --- |
+| GitHub Raw | `https://raw.githubusercontent.com/CGG888/m3u-logos/main` | 源站直链、实时更新；适合校验与取最新版本 | 分支 `main`；`path` 需 URL 编码 |
+| gcore.jsdelivr.net | `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main` | jsDelivr Gcore CDN 加速；适合播放器与前端批量加载 | `@main` 可换 commit/tag 锁版本；CDN 缓存可能延迟 |
+| gh-proxy.com | `https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main` | GitHub 加速代理；适合直连源站受限的网络 | 代理前缀后接完整 Raw URL；可用性依赖代理服务 |
+
+**拼接公式**：`<URL 前缀> + logos.json 的 path`（`path` 已含开头 `/`）。三条线路均支持图标与 JSON 索引。
+
+### 同一图标的三种调取示例
+
+```text
+# GitHub Raw
+https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png
+# gcore.jsdelivr.net
+https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png
+# gh-proxy.com
+https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png
+```
+
+## 图标资源与调取说明
 
 ### 路径规则
 
-- 图片平铺在 `tv/` 或 `radio/` 目录下，不设子目录，文件名区分大小写，统一 `.png`、300×180。
+- 图片平铺在 `tv/`（电视）或 `radio/`（广播）目录下，不设子目录；文件名区分大小写，统一 `.png`、300×180。
 - `data/logos.json` 中每条记录的 `path` 即资源路径，例如 `/tv/CCTV1.png`、`/radio/文艺之声.png`。
-- 含中文、空格或特殊字符的文件名须 URL 编码，例如 `文艺之声.png` → `%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png`。
+- 含中文、空格或特殊字符的文件名须 URL 编码，例如 `文艺之声.png` → `%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png`；广播台标编码后调取示例：`https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/radio/%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png`。
 
-### 三条直链线路
+### 关键字段与访问入口
 
-| 线路 | URL 前缀 | 示例（CCTV1） | 适用场景 |
-| --- | --- | --- | --- |
-| GitHub Raw | `https://raw.githubusercontent.com/CGG888/m3u-logos/main` | `https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png` | 源站直链，内容实时，适合校验或直接取最新版本 |
-| gcore.jsdelivr.net | `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main` | `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png` | jsDelivr 的 Gcore CDN 加速，适合播放器与前端批量加载；`@main` 可替换为固定 commit/tag 以锁定版本 |
-| gh-proxy.com | `https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main` | `https://gh-proxy.com/https://raw.githubusercontent.com/CGG888/m3u-logos/main/tv/CCTV1.png` | GitHub 加速代理，转发 Raw 请求，适合直连源站受限的网络环境 |
+| 文件 | 关键字段 / 内容 | 访问入口 |
+| --- | --- | --- |
+| `logos.json` | `id`、`name`、`aliases`、`category`、`path`、`source`、`usage`、`width`、`height`、`transparent`、`sha256` | `data/logos.json`（站点：`api/v1/logos.json`） |
+| `aliases.json` | 频道名称及别名到 ID 的映射 | `data/aliases.json`（站点：`api/v1/aliases.json`） |
+| `stats.json` | `total`、`tv`、`radio`、`built_at` 数量统计 | `data/stats.json`（站点：`api/v1/stats.json`） |
 
-拼接公式：`<URL 前缀> + logos.json 的 path`（`path` 已含开头 `/`）。JSON 索引同样支持三条线路，如 `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/data/logos.json`。CDN 存在缓存同步延迟，代理线路可用性依赖第三方服务。
+三个文件均可拼接到上表任一 URL 前缀后访问，例如 `https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/data/logos.json`。
 
-### 示例
+### 展示规则
 
-广播台标（中文文件名，URL 编码后经 gcore.jsdelivr.net 调取）：
+- 台标统一 300×180 PNG，透明背景优先（非透明素材会提示人工确认）。
+- 站点缩略图从本地 `./<编码后 path>` 加载；卡片「Copy URL」与详情「打开原图」使用当前所选线路。
+- 站点通过「说明 / 图标」标签切换分别展示调取说明与台标列表；列表支持按分类筛选、关键词搜索、每页数量设置与页码切换。
 
-```text
-https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/radio/%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0.png
-```
-
-M3U 播放列表（电视台标用 gcore.jsdelivr.net，广播台标用 gh-proxy.com）：
+### M3U 与程序化示例
 
 ```m3u
 #EXTINF:-1 tvg-logo="https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main/tv/CCTV1.png",CCTV-1 综合
@@ -52,20 +77,10 @@ M3U 播放列表（电视台标用 gcore.jsdelivr.net，广播台标用 gh-proxy
 频道播放地址
 ```
 
-程序化拼接（以 `logos.json` 为准，自动处理编码）：
-
 ```js
 const BASE = "https://gcore.jsdelivr.net/gh/CGG888/m3u-logos@main";
 const url = BASE + "/" + logo.path.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
 ```
-
-## JSON 索引
-
-| 文件 | 内容 |
-| --- | --- |
-| [logos.json](https://raw.githubusercontent.com/CGG888/m3u-logos/main/data/logos.json) | 台标 ID、名称、别名、分类、图片路径与来源 |
-| [aliases.json](https://raw.githubusercontent.com/CGG888/m3u-logos/main/data/aliases.json) | 频道名称及别名到 ID 的映射 |
-| [stats.json](https://raw.githubusercontent.com/CGG888/m3u-logos/main/data/stats.json) | 台标数量统计 |
 
 ## 贡献
 
